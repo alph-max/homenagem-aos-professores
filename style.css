@@ -338,46 +338,12 @@ input[type="password"]:focus-visible,
   box-shadow: 0 14px 28px -18px rgba(58, 47, 36, .55);
 }
 
-/* Enquanto a imagem carrega, reserva um espaço suave (sem saltos bruscos) */
-.foto-moldura.carregando {
-  min-height: 9rem;
-  background: rgba(213, 186, 124, .12);
-}
-
 .foto-moldura img {
   display: block;
   width: 100%;
   height: auto;          /* mantém a proporção original da foto */
   max-height: 75vh;
   object-fit: contain;
-}
-.foto-moldura img[hidden] { display: none; }
-
-/* Espaço reservado quando não há fotografia */
-.foto-vazia {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: .5rem;
-  aspect-ratio: 16 / 10;
-  padding: 1rem;
-  text-align: center;
-  color: var(--tinta-suave);
-  font-style: italic;
-  background: rgba(213, 186, 124, .12);
-  border: 1px dashed var(--dourado);
-}
-.foto-vazia p { margin: 0; max-width: 16rem; font-size: 1rem; line-height: 1.4; }
-
-.icone-foto {
-  width: 2.6rem;
-  height: auto;
-  fill: none;
-  stroke: var(--dourado);
-  stroke-width: 1.4;
-  stroke-linecap: round;
-  stroke-linejoin: round;
 }
 
 .foto-legenda {
@@ -472,6 +438,15 @@ input[type="password"]:focus-visible,
   color: var(--erro);
 }
 
+/* ---------- Botões ao final da carta (v0.4) ---------- */
+.acoes-carta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 1rem;
+}
+.acoes-carta .botao-secundario { margin-top: 1.75rem; }
+
 /* ---------- Respeita quem prefere menos movimento ---------- */
 @media (prefers-reduced-motion: reduce) {
   .folha-abertura, .carta-saudacao, .carta-filete, .carta-frase-abertura, .erro.tremer { animation: none; }
@@ -482,4 +457,55 @@ input[type="password"]:focus-visible,
 @media (max-width: 380px) {
   body { font-size: 1.1rem; }
   h1 { font-size: 1.8rem; }
+}
+
+/* =========================================================
+   IMPRESSÃO / PDF (v0.4) — só vale ao imprimir; a tela não muda.
+   Papel A4: abertura, três homenagens e encerramento, uma por página.
+   ========================================================= */
+@media print {
+  @page { size: A4; margin: 12mm; }
+
+  /* Mantém cores e detalhes dourados (fundos e sombras internas) */
+  *, *::before, *::after {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Some tudo que não faz parte da lembrança */
+  #tela-senha, .acoes-carta, .botao, noscript, input { display: none !important; }
+
+  body { min-height: 0; font-size: 12pt; line-height: 1.6; }
+  .tela, .tela-carta { display: block; min-height: 0; padding: 0; }
+  .carta { max-width: none; display: block; gap: 0; }
+
+  /* Sem animações nem revelação: tudo visível no papel */
+  .bloco { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .folha-abertura, .carta-saudacao, .carta-filete, .carta-frase-abertura { animation: none !important; }
+
+  /* Cada folha é uma página; sombra externa removida (a moldura dourada interna fica) */
+  .folha {
+    padding: 14mm 16mm;
+    box-shadow: inset 0 0 0 8px var(--papel-folha), inset 0 0 0 9px var(--dourado-claro);
+    break-after: page;
+    page-break-after: always;
+  }
+  .folha-homenagem { break-inside: avoid; page-break-inside: avoid; }
+
+  /* Abertura e encerramento ocupam a página, com o conteúdo ao centro */
+  .folha-abertura, .carta-encerramento {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 240mm;
+  }
+  .carta-encerramento { padding: 14mm 16mm; break-before: auto; }
+
+  /* Fotografias: nunca cortadas e sem ocupar a página inteira */
+  .carta-foto { break-inside: avoid; page-break-inside: avoid; }
+  .foto-moldura { box-shadow: none; }
+  .foto-moldura img { max-height: 95mm; max-width: 100%; margin: 0 auto; }
+
+  .folha-assinatura, .carta-texto p { orphans: 3; widows: 3; }
+  .folha-assinatura { break-inside: avoid; page-break-inside: avoid; }
 }

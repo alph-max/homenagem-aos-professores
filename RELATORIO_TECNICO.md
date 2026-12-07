@@ -1,10 +1,54 @@
 # Relatório Técnico — Homenagem aos Professores 2026
 
-**Versão atual:** v0.3 (três homenagens individuais por pessoa; validação ainda local e demonstrativa)
-**Versões anteriores preservadas para reversão:** `homenagem-professores_v0.1.zip`, `homenagem-professores_v0.2.zip`
+**Versão atual:** v0.4 (fotografias realmente opcionais + guardar a homenagem em PDF; validação ainda local e demonstrativa)
+**Versões anteriores preservadas para reversão:** `homenagem-professores_v0.1.zip`, `homenagem-professores_v0.2.zip`, `homenagem-professores_v0.3.zip`
 **Tecnologia:** HTML, CSS e JavaScript puros. Sem frameworks, sem build, sem dependências.
 
 > **Para outro assistente de programação:** NÃO reconstrua o projeto. Identidade visual, tela de senha, animação de erro, abertura da carta, fotografias e revelação ao rolar foram **aprovadas**. Para cadastrar conteúdo basta editar `cartas.js` e adicionar fotos em `fotos/`. `index.html`, `style.css` e `script.js` **não** precisam mudar por pessoa.
+
+---
+
+## 0. Atualização v0.4
+
+### Arquivos modificados
+| Arquivo | Alteração |
+|---|---|
+| `script.js` | `montarFoto` reescrita (sem espaço reservado); removidos `FOTO_AUSENTE` e o ícone de foto; novo `guardarHomenagem()` e ligação do botão. Validação de senha **intocada**. |
+| `index.html` | Botão `#botao-guardar` ("Guardar minha homenagem") ao lado de "Voltar ao início", dentro de `.acoes-carta`. |
+| `style.css` | Removido o CSS do espaço reservado; `.acoes-carta`; bloco `@media print` no final do arquivo. |
+| `cartas.js`, `fotos/LEIA-ME.txt` | Apenas comentários de instrução atualizados. Senhas, textos e estrutura dos autores **não** foram alterados. |
+| `RELATORIO_TECNICO.md` | Esta seção. |
+
+### Omissão automática das fotografias
+- Campo `foto` vazio: `montarFoto` devolve `null`; nenhum elemento é criado.
+- Campo preenchido: a `<figure>` nasce com `hidden` (sem espaço) e só é exibida no evento `load` da imagem.
+- Arquivo inexistente ou corrompido: no evento `error` a `<figure>` inteira é removida (moldura e legenda incluídas).
+- Vale por homenagem; as demais cartas seguem normalmente. Para adicionar fotos no futuro basta preencher `foto` e colocar o arquivo em `fotos/`.
+
+### Impressão / PDF
+- O botão chama `window.print()`. Antes, o título da aba vira "Homenagem - Nome - 2026" (nome sugerido do PDF) e é restaurado no evento `afterprint`.
+- O `@media print` em `style.css`: página A4 com margem de 12 mm; cores preservadas (`print-color-adjust: exact`); oculta tela de senha, botões, campo e `noscript`; desliga animações e a revelação ao rolar; abertura, cada homenagem e encerramento em páginas próprias; `break-inside: avoid` em cada homenagem e na foto; foto limitada a 95 mm de altura. A tela normal não muda.
+- A senha nunca é desenhada na carta, portanto não vai ao PDF.
+
+### Testes pontuais (Chromium headless, cópia de teste com uma foto de teste — nada foi adicionado ao projeto)
+| # | Verificação | Resultado |
+|---|---|---|
+| 1 | Carta sem foto (homenagem 2) | OK: 0 figuras, nenhum espaço vazio |
+| 2 | Carta com foto (homenagem 1) | OK: imagem exibida com a moldura atual |
+| 3 | Arquivo inexistente (homenagem 3) | OK: figura removida, sem espaço |
+| 4 | Botão guardar | OK: `window.print()` chamado uma vez (com `print` simulado) |
+| 5 | PDF gerado | OK: 5 páginas A4 (abertura, 3 homenagens, encerramento), estilo creme/dourado preservado |
+| 6 | Botões e senha no PDF | OK: ocultos |
+
+### Limitações conhecidas
+- Cabeçalhos e rodapés do navegador (data, endereço da página) são controlados por ele; a pessoa deve desmarcar "Cabeçalhos e rodapés" na janela de impressão. Não é possível desativar isso por CSS sem perder as margens de segurança.
+- Homenagem mais longa que uma página A4 continua em nova página (pode ser dividida).
+- Textos provisórios em `cartas.js` ainda citam "espaço reservado"; são textos provisórios e não foram alterados.
+- Não testado em Safari/iOS, Firefox e impressoras reais. As fontes do Google precisam carregar; sem internet usa-se Georgia.
+- Segurança continua demonstrativa (seção 13).
+
+### Pendências para concluir o projeto
+Textos dos demais homenageados, fotografias reais, nomes dos três estudantes (`PADRAO.assinaturas`), teste definitivo (incluindo impressão em outros navegadores) e segurança adequada para publicação.
 
 ---
 

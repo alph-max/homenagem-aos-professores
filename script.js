@@ -1,6 +1,6 @@
 /* =========================================================
    Homenagem aos Professores 2026 — script.js
-   Versão v0.3 (três homenagens individuais por pessoa; ainda local/demonstrativo)
+   Versão v0.4 (fotos realmente opcionais + guardar em PDF; ainda local/demonstrativo)
 
    O que mudou na v0.3:
    - Cada pessoa tem uma lista "homenagens" (três cartas independentes,
@@ -8,6 +8,12 @@
    - A página mostra: folha de abertura + uma folha por homenagem + encerramento.
    - Foto opcional por homenagem: sem foto (ou arquivo ausente) aparece um
      espaço reservado, nunca uma imagem quebrada.
+   O que mudou na v0.4:
+   - Foto ausente (campo vazio, arquivo inexistente ou que não carrega):
+     NADA é desenhado — sem moldura, legenda, ícone ou espaço.
+   - Botão "Guardar minha homenagem": abre a impressão do navegador
+     (window.print), onde a pessoa escolhe "Salvar como PDF".
+     O visual de impressão fica em style.css (@media print).
    Preservado: validação e normalização de senha, mensagem e tremor de erro,
    abertura da carta, revelação ao rolar, botão de voltar, fluxo de telas.
 
@@ -28,11 +34,6 @@
 
 // Pequena espera para o botão mostrar "Verificando…" (imita a ida a um servidor).
 const ATRASO_SIMULADO_MS = 350;
-
-// O que fazer quando a fotografia não existe ou não carrega:
-//   'reservar' -> mostra um espaço elegante reservado para a foto (bom para testes)
-//   'ocultar'  -> esconde a seção da foto (bom para a versão final sem foto)
-const FOTO_AUSENTE = 'reservar';
 
 /* ---------------------------------------------------------
    1) VALIDAÇÃO (ponto de troca para o servidor)
@@ -151,6 +152,8 @@ const botaoAbrir  = document.getElementById('botao-abrir');
 const msgErro     = document.getElementById('mensagem-erro');
 const cartaEl     = document.getElementById('carta');
 const botaoVoltar = document.getElementById('botao-voltar');
+const botaoGuardar = document.getElementById('botao-guardar');
+let nomeAtual = ''; // só para nomear o arquivo PDF sugerido
 
 /** Cria um elemento com texto. Usa textContent (nunca innerHTML) para o texto nunca ser tratado como código. */
 function criar(tag, classe, texto) {
@@ -171,10 +174,6 @@ function criarSvg(codigo) {
 const SVG_DIVISOR = '<svg class="ornamento-divisor" viewBox="0 0 200 20" aria-hidden="true" focusable="false">' +
   '<path d="M6 10 H86 M114 10 H194"/>' +
   '<path d="M100 2 L103 8 L109 10 L103 12 L100 18 L97 12 L91 10 L97 8 Z"/></svg>';
-
-const SVG_ICONE_FOTO = '<svg class="icone-foto" viewBox="0 0 48 40" aria-hidden="true" focusable="false">' +
-  '<rect x="3" y="3" width="42" height="34" rx="2"/><circle cx="15" cy="14" r="3.5"/>' +
-  '<path d="M3 31 L16 20 L26 29 L33 23 L45 33"/></svg>';
 
 /* ---- Revelação suave dos blocos ao rolar ---- */
 let observador = null;
@@ -240,48 +239,29 @@ function normalizarHomenagem(h, indice, carta) {
 }
 
 /**
- * Fotografia de UMA homenagem. Usa somente o arquivo informado em "foto".
- * - Sem foto, ou arquivo ausente/corrompido: espaço reservado (nunca imagem quebrada).
- * - A imagem fica escondida até carregar de verdade.
- * - FOTO_AUSENTE = 'ocultar' remove a seção em vez de reservar o espaço.
+ * Fotografia de UMA homenagem (opcional de verdade).
+ * - Campo "foto" vazio: devolve null e nada é desenhado.
+ * - Com foto: a figura nasce ESCONDIDA e só aparece quando a imagem carrega.
+ * - Arquivo ausente ou corrompido: a figura é removida (sem moldura, legenda ou espaço).
  */
 function montarFoto(h, nomePessoa) {
-  if (!h.foto && FOTO_AUSENTE === 'ocultar') return null;
+  if (!h.foto) return null;
 
   const figura = criar('figure', 'carta-foto');
+  figura.hidden = true; // invisível e sem espaço até a imagem carregar de verdade
+
   const moldura = criar('div', 'foto-moldura');
-  figura.append(moldura);
-
-  function mostrarReserva() {
-    if (FOTO_AUSENTE === 'ocultar') { figura.remove(); return; }
-    const vazio = criar('div', 'foto-vazia');
-    vazio.append(criarSvg(SVG_ICONE_FOTO));
-    vazio.append(criar('p', '', 'Espaço reservado para uma fotografia desta homenagem'));
-    moldura.classList.remove('carregando');
-    moldura.replaceChildren(vazio);
-    const legenda = figura.querySelector('figcaption');
-    if (legenda) legenda.remove();
-  }
-
-  if (!h.foto) {
-    mostrarReserva();
-    return figura;
-  }
-
-  moldura.classList.add('carregando');
   const img = document.createElement('img');
-  img.hidden = true; // some qualquer ícone de imagem quebrada enquanto carrega ou se falhar
   img.alt = h.fotoAlt || ('Fotografia da ' + h.titulo + ' para ' + nomePessoa);
   img.decoding = 'async';
-  img.addEventListener('load', function () {
-    img.hidden = false;
-    moldura.classList.remove('carregando');
-  });
-  img.addEventListener('error', mostrarReserva); // arquivo ausente ou corrompido
+  img.addEventListener('load', function () { figura.hidden = false; });
+  img.addEventListener('error', function () { figura.remove(); }); // arquivo ausente ou corrompido
   moldura.append(img);
-  img.src = h.foto; // definido por último, depois dos listeners
+  figura.append(moldura);
 
   if (h.fotoLegenda) figura.append(criar('figcaption', 'foto-legenda', h.fotoLegenda));
+
+  img.src = h.foto; // definido por último, depois dos listeners
   return figura;
 }
 
@@ -352,6 +332,7 @@ function limparErro() {
 
 /** Mostra a carta (e esconde a tela de senha). */
 function abrirCarta(carta) {
+  nomeAtual = carta.nome || '';
   montarCarta(carta);
   telaSenha.hidden = true;
   telaCarta.hidden = false;
@@ -363,12 +344,29 @@ function abrirCarta(carta) {
 function voltarAoInicio() {
   pararRevelacao();
   cartaEl.replaceChildren();
+  nomeAtual = '';
   campoSenha.value = '';
   limparErro();
   telaCarta.hidden = true;
   telaSenha.hidden = false;
   window.scrollTo(0, 0);
   campoSenha.focus();
+}
+
+/**
+ * Guardar a homenagem: abre a impressão do navegador (Salvar como PDF).
+ * O layout de papel vem do @media print em style.css. O título da aba vira,
+ * por instantes, o nome sugerido do arquivo (o navegador o usa no PDF).
+ */
+function guardarHomenagem() {
+  const tituloOriginal = document.title;
+  const restaurar = function () {
+    document.title = tituloOriginal;
+    window.removeEventListener('afterprint', restaurar);
+  };
+  window.addEventListener('afterprint', restaurar);
+  document.title = 'Homenagem' + (nomeAtual ? ' - ' + nomeAtual : '') + ' - 2026';
+  window.print();
 }
 
 /** Acionado ao enviar o formulário (botão ou tecla Enter). */
@@ -405,6 +403,7 @@ async function aoEnviar(evento) {
 
 formSenha.addEventListener('submit', aoEnviar);
 botaoVoltar.addEventListener('click', voltarAoInicio);
+botaoGuardar.addEventListener('click', guardarHomenagem);
 campoSenha.addEventListener('input', limparErro); // some o erro ao voltar a digitar
 
 // Ao abrir a página, avisa no console (F12) se houver erro de cadastro em cartas.js.

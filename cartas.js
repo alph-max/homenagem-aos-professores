@@ -55,7 +55,7 @@ const PADRAO = {
      titulo       "Homenagem 1" (opcional; se faltar, o site numera sozinho)
      texto        lista de parágrafos  (cada item vira um parágrafo)
      foto         caminho da fotografia, ex.: 'fotos/adriana_1.jpg'
-                  Deixe '' (vazio) para NÃO ter foto: aparece um espaço reservado elegante.
+                  Deixe '' (vazio) para NÃO ter foto: nada é exibido (sem moldura nem espaço).
      fotoAlt      descrição da foto para leitores de tela (opcional)
      fotoLegenda  legenda sob a foto (opcional)
      autor        quem escreveu (opcional; se faltar, usa PADRAO.assinaturas na ordem)
@@ -92,7 +92,7 @@ const CARTAS = [
           'TEXTO PROVISÓRIO · Homenagem 2 para Adriana. Este espaço receberá a carta escrita pelo segundo integrante da equipe. Substitua este parágrafo pelo texto definitivo.',
           'Esta homenagem está sem fotografia: o campo "foto" está vazio, então aparece o espaço reservado.'
         ],
-        foto: '',                               // vazio = sem foto (nada quebra)
+        foto: '',                               // vazio = sem foto (nada é exibido)
         fotoAlt: ''
       },
 
