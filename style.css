@@ -1,0 +1,511 @@
+/* =========================================================
+   Homenagem aos Professores 2026 — estilos
+   Paleta: papel creme, tinta marrom, dourado discreto.
+   Para mudar o visual, altere só as variáveis abaixo.
+   ========================================================= */
+
+:root {
+  --papel-fundo:   #efe4cc;  /* fundo da página (papel envelhecido) */
+  --papel-carta:   #fbf5e6;  /* folha da carta */
+  --tinta:         #3a2f24;  /* texto principal */
+  --tinta-suave:   #6b5b49;  /* texto de apoio */
+  --dourado:       #a98445;  /* detalhes dourados */
+  --dourado-claro: #d5ba7c;
+  --erro:          #8a3b32;  /* vinho discreto, sem vermelho forte */
+
+  --fonte-titulo: "Cormorant Garamond", "Palatino Linotype", Georgia, serif;
+  --fonte-texto:  "EB Garamond", Georgia, "Times New Roman", serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--tinta);
+  font-family: var(--fonte-texto);
+  font-size: 1.2rem;
+  line-height: 1.7;
+  /* Papel: luz suave no centro + leve granulação feita com SVG embutido */
+  background-color: var(--papel-fundo);
+  background-image:
+    radial-gradient(ellipse at 50% 30%, rgba(255, 250, 235, .75), rgba(255, 250, 235, 0) 65%),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .35  0 0 0 0 .2  0 0 0 .07 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* O atributo hidden sempre deve esconder, mesmo com display definido abaixo */
+[hidden] { display: none !important; }
+
+.tela {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem 1rem;
+}
+
+/* ---------- Tela de senha ---------- */
+
+.cartao-entrada {
+  width: 100%;
+  max-width: 26rem;
+  padding: 2.5rem 1.75rem 1.75rem;
+  text-align: center;
+  background: var(--papel-carta);
+  border: 1px solid var(--dourado-claro);
+  /* moldura dupla fina: lembra o filete de um papel de carta */
+  box-shadow:
+    inset 0 0 0 6px var(--papel-carta),
+    inset 0 0 0 7px var(--dourado-claro),
+    0 18px 40px -22px rgba(58, 47, 36, .45);
+}
+
+.ornamento {
+  fill: none;
+  stroke: var(--dourado);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  margin-bottom: .6rem;
+}
+
+h1 {
+  margin: 0 0 .5rem;
+  font-family: var(--fonte-titulo);
+  font-weight: 600;
+  font-size: 2.1rem;
+  line-height: 1.15;
+  letter-spacing: .01em;
+}
+
+.apoio {
+  margin: 0 auto 1.75rem;
+  max-width: 20rem;
+  color: var(--tinta-suave);
+  font-size: 1.1rem;
+  line-height: 1.5;
+}
+
+form { text-align: left; }
+
+label {
+  display: block;
+  margin-bottom: .35rem;
+  color: var(--tinta-suave);
+  font-size: 1rem;
+}
+
+input[type="password"] {
+  width: 100%;
+  padding: .7rem .85rem;
+  font: inherit;
+  font-size: 1.15rem;
+  color: var(--tinta);
+  background: rgba(255, 255, 255, .55);
+  border: 1px solid var(--dourado-claro);
+  border-radius: 2px;
+}
+
+input[type="password"]:focus-visible,
+.botao:focus-visible {
+  outline: 2px solid var(--dourado);
+  outline-offset: 2px;
+}
+
+.erro {
+  margin: .75rem 0 0;
+  padding-left: .75rem;
+  border-left: 2px solid var(--erro);
+  color: var(--erro);
+  font-size: 1.02rem;
+  line-height: 1.45;
+}
+
+/* Pequeno tremor horizontal quando a senha está errada */
+.erro.tremer { animation: tremer .4s ease; }
+
+@keyframes tremer {
+  20%, 60% { transform: translateX(-4px); }
+  40%, 80% { transform: translateX(4px); }
+}
+
+/* ---------- Botões ---------- */
+
+.botao {
+  display: block;
+  width: 100%;
+  margin-top: 1.25rem;
+  padding: .8rem 1rem;
+  font: inherit;
+  font-family: var(--fonte-titulo);
+  font-weight: 600;
+  font-size: 1.2rem;
+  letter-spacing: .03em;
+  color: #fbf5e6;
+  background: var(--tinta);
+  border: 1px solid var(--tinta);
+  border-radius: 2px;
+  cursor: pointer;
+  transition: background-color .25s ease, color .25s ease;
+}
+
+.botao:hover:not(:disabled) { background: #54442f; }
+.botao:disabled { opacity: .6; cursor: progress; }
+
+.botao-secundario {
+  width: auto;
+  margin: 1.75rem auto 0;
+  padding: .65rem 1.6rem;
+  color: var(--tinta);
+  background: transparent;
+  border-color: var(--dourado);
+}
+.botao-secundario:hover:not(:disabled) { background: rgba(169, 132, 69, .14); }
+
+.rodape-entrada {
+  margin: 1.75rem 0 0;
+  color: var(--tinta-suave);
+  font-style: italic;
+  font-size: .95rem;
+}
+
+/* ---------- Carta (v0.3: folha de abertura + três folhas + encerramento) ---------- */
+
+.tela-carta {
+  justify-content: flex-start;
+  padding-top: 2rem;
+  padding-bottom: 3rem;
+}
+
+/* #carta agora é só o contêiner que empilha as folhas */
+.carta {
+  width: 100%;
+  max-width: 40rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  outline: none;
+}
+
+/* Cada folha é um "papel" independente */
+.folha {
+  --papel-folha: var(--papel-carta);
+  padding: clamp(1.8rem, 6vw, 3rem) clamp(1.3rem, 6.5vw, 3.25rem);
+  background: var(--papel-folha);
+  border: 1px solid var(--dourado-claro);
+  box-shadow:
+    inset 0 0 0 8px var(--papel-folha),
+    inset 0 0 0 9px var(--dourado-claro),
+    0 22px 46px -26px rgba(58, 47, 36, .5);
+  overflow-wrap: break-word;
+}
+
+/* Três tons de papel muito próximos: creme, marfim e bege suave */
+.folha-tom-1 { --papel-folha: #fbf5e6; }
+.folha-tom-2 { --papel-folha: #fdf9ee; }
+.folha-tom-3 { --papel-folha: #f8efda; }
+
+/* --- Folha de abertura (animação aprovada na v0.1: a folha se desdobra) --- */
+
+.folha-abertura {
+  padding-top: clamp(2rem, 7vw, 3.25rem);
+  padding-bottom: clamp(2rem, 7vw, 3rem);
+  text-align: center;
+  transform-origin: top center;
+  animation: desdobrar 1s cubic-bezier(.2, .7, .2, 1) both;
+}
+
+@keyframes desdobrar {
+  from { opacity: 0; transform: perspective(1200px) rotateX(-65deg) translateY(-1rem); }
+  to   { opacity: 1; transform: perspective(1200px) rotateX(0) translateY(0); }
+}
+
+.carta-saudacao {
+  margin: 0 0 .15rem;
+  font-family: var(--fonte-titulo);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.45rem;
+  color: var(--tinta-suave);
+  animation: surgir 1s .5s ease both;
+}
+
+.carta-nome {
+  margin: 0 0 .25rem;
+  font-family: var(--fonte-titulo);
+  font-weight: 600;
+  font-size: clamp(2.4rem, 10vw, 3.4rem);
+  line-height: 1.1;
+}
+
+.carta-cargo {
+  margin: 0;
+  color: var(--tinta-suave);
+  font-style: italic;
+  font-size: 1.1rem;
+}
+
+/* Filete dourado que se desenha sob o nome */
+.carta-filete {
+  display: block;
+  width: 6rem;
+  height: 1px;
+  margin: 1.4rem auto 1.5rem;
+  background: var(--dourado);
+  transform-origin: center;
+  animation: filete .9s .7s ease both;
+}
+
+@keyframes filete {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+.carta-frase-abertura {
+  max-width: 30rem;
+  margin: 0 auto;
+  font-style: italic;
+  font-size: 1.25rem;
+  line-height: 1.6;
+  animation: surgir 1.2s 1.1s ease both;
+}
+
+@keyframes surgir {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* --- Revelação suave ao rolar (o JS adiciona .visivel) --- */
+
+.bloco {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity .9s ease, transform .9s ease;
+}
+.bloco.visivel {
+  opacity: 1;
+  transform: none;
+}
+
+/* --- Cabeçalho de cada homenagem: selo numerado + título --- */
+
+.folha-selo {
+  display: grid;
+  place-items: center;
+  width: 2.7rem;
+  height: 2.7rem;
+  margin: 0 auto .7rem;
+  font-family: var(--fonte-titulo);
+  font-weight: 600;
+  font-size: 1.15rem;
+  color: var(--dourado);
+  border: 1px solid var(--dourado);
+  border-radius: 50%;
+  box-shadow:
+    inset 0 0 0 3px var(--papel-folha),
+    inset 0 0 0 4px var(--dourado-claro);
+}
+
+.folha-titulo {
+  margin: 0;
+  text-align: center;
+  font-family: var(--fonte-titulo);
+  font-weight: 600;
+  font-size: 1.75rem;
+  line-height: 1.2;
+  letter-spacing: .01em;
+}
+
+.folha-linha {
+  display: block;
+  width: 3.5rem;
+  height: 1px;
+  margin: 1rem auto 1.6rem;
+  background: var(--dourado);
+}
+
+/* --- Fotografia (opcional) --- */
+
+.carta-foto { margin: 0 0 1.6rem; }
+
+.foto-moldura {
+  padding: .6rem;
+  background: #fffdf7;
+  border: 1px solid var(--dourado-claro);
+  box-shadow: 0 14px 28px -18px rgba(58, 47, 36, .55);
+}
+
+.foto-moldura img {
+  display: block;
+  width: 100%;
+  height: auto;          /* mantém a proporção original da foto */
+  max-height: 75vh;
+  object-fit: contain;
+}
+
+.foto-legenda {
+  margin-top: .8rem;
+  text-align: center;
+  color: var(--tinta-suave);
+  font-style: italic;
+  font-size: 1.05rem;
+}
+
+/* --- Texto da homenagem --- */
+
+.carta-texto p {
+  margin: 0 0 1.15rem;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+.carta-texto p:last-child { margin-bottom: 0; }
+
+/* Letra capitular dourada no primeiro parágrafo */
+.carta-texto p:first-child::first-letter {
+  float: left;
+  padding: .06em .1em 0 0;
+  font-family: var(--fonte-titulo);
+  font-weight: 600;
+  font-size: 3.4em;
+  line-height: .8;
+  color: var(--dourado);
+}
+
+/* --- Assinatura de cada homenagem --- */
+
+.folha-assinatura {
+  margin-top: 1.6rem;
+  text-align: center;
+}
+
+.carta-fecho {
+  margin: 0 0 .2rem;
+  font-style: italic;
+}
+
+.carta-autor {
+  margin: 0;
+  font-family: var(--fonte-titulo);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.5rem;
+  line-height: 1.4;
+  color: var(--tinta);
+}
+
+/* --- Encerramento (uma vez, depois das três homenagens) --- */
+
+.carta-encerramento {
+  padding: .5rem 0 0;
+  text-align: center;
+}
+
+.carta-frase-final {
+  margin: 0 auto 1.2rem;
+  max-width: 28rem;
+  font-style: italic;
+  font-size: 1.2rem;
+  line-height: 1.55;
+}
+
+.ornamento-divisor {
+  display: block;
+  width: 9rem;
+  height: auto;
+  margin: 0 auto .5rem;
+  fill: none;
+  stroke: var(--dourado);
+  stroke-width: 1;
+}
+.ornamento-divisor path:last-child { fill: var(--dourado); stroke: none; }
+
+.carta-ano {
+  margin: 0;
+  font-family: var(--fonte-titulo);
+  font-weight: 600;
+  font-size: 1.3rem;
+  letter-spacing: .35em;
+  text-indent: .35em;     /* compensa o espaçamento para centralizar de verdade */
+  color: var(--dourado);
+}
+
+.aviso-noscript {
+  margin: 2rem;
+  text-align: center;
+  color: var(--erro);
+}
+
+/* ---------- Botões ao final da carta (v0.4) ---------- */
+.acoes-carta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 1rem;
+}
+.acoes-carta .botao-secundario { margin-top: 1.75rem; }
+
+/* ---------- Respeita quem prefere menos movimento ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .folha-abertura, .carta-saudacao, .carta-filete, .carta-frase-abertura, .erro.tremer { animation: none; }
+  .bloco { opacity: 1; transform: none; transition: none; }
+}
+
+/* ---------- Celulares pequenos ---------- */
+@media (max-width: 380px) {
+  body { font-size: 1.1rem; }
+  h1 { font-size: 1.8rem; }
+}
+
+/* =========================================================
+   IMPRESSÃO / PDF (v0.4) — só vale ao imprimir; a tela não muda.
+   Papel A4: abertura, três homenagens e encerramento, uma por página.
+   ========================================================= */
+@media print {
+  @page { size: A4; margin: 12mm; }
+
+  /* Mantém cores e detalhes dourados (fundos e sombras internas) */
+  *, *::before, *::after {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Some tudo que não faz parte da lembrança */
+  #tela-senha, .acoes-carta, .botao, noscript, input { display: none !important; }
+
+  body { min-height: 0; font-size: 12pt; line-height: 1.6; }
+  .tela, .tela-carta { display: block; min-height: 0; padding: 0; }
+  .carta { max-width: none; display: block; gap: 0; }
+
+  /* Sem animações nem revelação: tudo visível no papel */
+  .bloco { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .folha-abertura, .carta-saudacao, .carta-filete, .carta-frase-abertura { animation: none !important; }
+
+  /* Cada folha é uma página; sombra externa removida (a moldura dourada interna fica) */
+  .folha {
+    padding: 14mm 16mm;
+    box-shadow: inset 0 0 0 8px var(--papel-folha), inset 0 0 0 9px var(--dourado-claro);
+    break-after: page;
+    page-break-after: always;
+  }
+  .folha-homenagem { break-inside: avoid; page-break-inside: avoid; }
+
+  /* Abertura e encerramento ocupam a página, com o conteúdo ao centro */
+  .folha-abertura, .carta-encerramento {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 240mm;
+  }
+  .carta-encerramento { padding: 14mm 16mm; break-before: auto; }
+
+  /* Fotografias: nunca cortadas e sem ocupar a página inteira */
+  .carta-foto { break-inside: avoid; page-break-inside: avoid; }
+  .foto-moldura { box-shadow: none; }
+  .foto-moldura img { max-height: 95mm; max-width: 100%; margin: 0 auto; }
+
+  .folha-assinatura, .carta-texto p { orphans: 3; widows: 3; }
+  .folha-assinatura { break-inside: avoid; page-break-inside: avoid; }
+}
