@@ -132,7 +132,7 @@ const CARTAS = [
           'Por tudo isso, gostaria de agradecer por sua dedicação, pelas orientações, pela preocupação e, é claro, por todas as brincadeiras, conversas e momentos de descontração que também fizeram parte deste ano. Muito obrigado, professor, por tornar o aprendizado de Física uma experiência que vai além dos conteúdos ensinados e por demonstrar, por meio de suas atitudes, o verdadeiro compromisso com seus alunos.',
           'Desejo ao senhor um ótimo Natal e um final de ano repleto de paz, tranquilidade e felicidade. Que continue sendo essa pessoa tão especial, mantendo sempre esse bom humor, essa dedicação e, naturalmente, sua inseparável caneca de café.'
         ],
-        foto: 'fotos/madison_2.jpg',
+        foto: 'fotos/madison_2.jpeg',
         fotoAlt: 'Fotografia em homenagem a Madison'
       }
     ]
@@ -171,7 +171,7 @@ const CARTAS = [
           'Por isso, gostaria de deixar registrado meu sincero agradecimento. Muito obrigado, professor, por todo o conhecimento que compartilha com tanta dedicação, carinho e compreensão. Espero que tudo isso demonstre ao senhor o quão fundamental foi e continuará sendo em minha vida como estudante.',
           'Desejo ao senhor um ótimo Natal e um final de ano repleto de tranquilidade e paz. Espero que tenha disposição para me aturar por mais um ano!'
         ],
-        foto: 'fotos/tiago_2.jpg',
+        foto: 'fotos/tiago_2.jpeg',
         fotoAlt: 'Fotografia em homenagem a Tiago Nascimento'
       }
     ]
@@ -233,7 +233,7 @@ const CARTAS = [
           'Por tudo isso, gostaria de agradecer por sua dedicação, por sua companhia e por todos os momentos de aprendizado, conversas e descontração que fizeram parte deste ano. Muito obrigado por não ser apenas uma professora preocupada em transmitir conhecimentos, mas também alguém que consegue tornar a experiência escolar mais leve, acolhedora e especial.',
           'Desejo à senhora um ótimo Natal e um final de ano repleto de paz, tranquilidade e felicidade. Que nunca lhe faltem motivos para continuar exercendo sua profissão com essa alegria e esse carinho que tanto a caracterizam.'
         ],
-        foto: 'fotos/gleice_2.jpg',
+        foto: 'fotos/gleice_2.jpeg',
         fotoAlt: 'Fotografia em homenagem a Gleice'
       }
     ]
@@ -272,7 +272,7 @@ const CARTAS = [
           'Gostaria de agradecer sinceramente por este ano de tanta reflexão, de tanto ensinamento e também pelo respeito do senhor com as distintas visões de mundo e conosco — comigo e com qualquer um que seja seu aluno. Muito obrigado, professor, por todas as suas aulas, por todas as nossas conversas coletivas e por sempre transmitir com tanta naturalidade a sua calma, toda a sua cultura de mundo e o seu respeito que marcam tanto a sua atuação como profissional.',
           'Desejo ao senhor um ótimo Natal e um final de ano repleto de paz, tranquilidade e felicidade. Que o senhor continue inspirando os alunos com o seu conhecimento, o seu bom humor e a sua serenidade.'
         ],
-        foto: 'fotos/iraquitan_2.jpg',
+        foto: 'fotos/iraquitan_2.jpeg',
         fotoAlt: 'Fotografia em homenagem a Iraquitan Rodrigues'
       }
     ]
@@ -310,7 +310,7 @@ const CARTAS = [
           'Quero agradecer sinceramente por todas as aulas dadas neste ano, por essa história construída ao longo do tempo e por cada lição de vida transmitida. Muito obrigado, professor, pela paciência, pelas risadas e por todo o repertório humano e formativo que o senhor dividiu comigo.',
           'Desejo ao senhor um ótimo final de ano, repleto de paz, tranquilidade e novas conquistas. Que o senhor continue exercendo seu trabalho com essa mesma entrega e esse olhar que abre caminhos.'
         ],
-        foto: 'fotos/thallysson_2.jpg',
+        foto: 'fotos/thallysson_2.jpeg',
         fotoAlt: 'Fotografia em homenagem a Thallysson Douglas'
       }
     ]
@@ -346,7 +346,7 @@ const CARTAS = [
           'Quero agradecer sinceramente por todas as conversas deste ano, pelo jeito leve de dialogar comigo e com a turma, pela nossa proximidade e por ter a senhora como professora — algo que considero uma sorte muito grande. Muito obrigado pela entrega em cada aula e por fazer o dia a dia na escola ser tão agradável.',
           'Desejo à senhora um ótimo final de ano, repleto de paz, alegria e bons momentos. Que a senhora continue brilhando com essa energia leve e essa paixão pelo que faz.'
         ],
-        foto: 'fotos/thatiane_2.jpg',
+        foto: 'fotos/thatiane_2.jpeg',
         fotoAlt: 'Fotografia em homenagem a Thatiane'
       }
     ]
@@ -382,7 +382,7 @@ const CARTAS = [
           'Gostaria de agradecer especialmente pela forma do senhor de dialogar e por essa estoicidade que transmite confiança e equilíbrio ao longo deste segundo ano. Muito obrigado, professor, pelas conversas, pelas risadas e por cada explicação compartilhada.',
           'Desejo ao senhor um ótimo Natal e um final de ano repleto de paz, tranquilidade e felicidade. Que o senhor continue exercendo seu trabalho com essa mesma firmeza tranquila e bom humor.'
         ],
-        foto: 'fotos/mario_2.jpg',
+        foto: 'fotos/mario_2.jpeg',
         fotoAlt: 'Fotografia em homenagem a Mário'
       }
     ]
@@ -418,7 +418,7 @@ const CARTAS = [
           'Sou imensamente grato por todas as aulas lecionadas, por essa atenção verdadeira aos alunos e, acima de tudo, pela sua dedicação à formação humana de cada um dos seus alunos. Ainda assim, estou longe de me tornar uma pessoa exemplar. Por isso, conto com o senhor no próximo ano para me guiar na minha formação como pessoa. Muito obrigado, professor, por fazer a diferença na minha caminhada.',
           'Desejo ao senhor um ótimo final de ano, repleto de paz, saúde e alegrias. Que o senhor continue semeando esse cuidado e essa humanidade em suas aulas.'
         ],
-        foto: 'fotos/lorena_2.jpg',
+        foto: 'fotos/lorena_2.jpeg',
         fotoAlt: 'Fotografia em homenagem a Thiago Lorena'
       }
     ]
@@ -455,7 +455,7 @@ const CARTAS = [
           'Muito obrigado, professor, pela paciência, pelo bom humor, pela parceria e por cada conversa compartilhada.',
           'Desejo ao senhor um ótimo Natal e um final de ano repleto de paz, tranquilidade e felicidade. Que o senhor continue sendo esse professor tão acessível, bem-humorado e respeitado por todos.'
         ],
-        foto: 'fotos/washington_2.jpg',
+        foto: 'fotos/washington_2.jpeg',
         fotoAlt: 'Fotografia em homenagem a Washington'
       }
     ]
@@ -492,7 +492,7 @@ const CARTAS = [
           'Por tudo isso, quero deixar o meu sincero agradecimento por este ano. Muito obrigado, professor, pela sua tranquilidade, pelo humor, pelas aulas tão bem conduzidas e pela ajuda em cada dúvida que levo até você.',
           'Desejo a você um ótimo Natal e um final de ano repleto de paz, tranquilidade e felicidade. Que você continue sendo esse professor tão marcante e cheio de boas histórias para contar.'
         ],
-        foto: 'fotos/douglas_2.jpg',
+        foto: 'fotos/douglas_2.jpeg',
         fotoAlt: 'Fotografia em homenagem a Douglas'
       }
     ]
@@ -529,7 +529,7 @@ const CARTAS = [
           'Por tudo isso, gostaria de deixar registrado o meu sincero agradecimento. Muito obrigado, professora, por todo o ensino, pela alegria, pelo acolhimento e pela paciência que a senhora tem comigo e com todos. Espero que a senhora guarde a certeza de que eu sou muito grato por tudo o que faz por mim e pelos outros.',
           'Desejo à senhora um ótimo Natal e um final de ano repleto de paz, tranquilidade e felicidade. Que continue iluminando as aulas com esse sorriso e essa serenidade tão marcantes.'
         ],
-        foto: 'fotos/lizandra_2.jpg',
+        foto: 'fotos/lizandra_2.jpeg',
         fotoAlt: 'Fotografia em homenagem a Lizandra'
       }
     ]
@@ -565,7 +565,7 @@ const CARTAS = [
           'Quero agradecer sinceramente por este ano e por todas as aulas que o senhor ministrou, além de parabenizar pelo seu trabalho. Muito obrigado pela dedicação e pela paciência ao longo do caminho. Espero formar mais memórias com o senhor durante o próximo ano!',
           'Desejo ao senhor um ótimo final de ano, com paz, saúde e descanso. Que o senhor continue desenvolvendo esse trabalho com muita energia e conquistas.'
         ],
-        foto: 'fotos/auri_2.jpg',
+        foto: 'fotos/auri_2.jpeg',
         fotoAlt: 'Fotografia em homenagem a Auri'
       }
     ]
@@ -675,7 +675,7 @@ const CARTAS = [
           'Sou muito grato por todo o tempo em que tive a senhora como professora, pelas conversas, pelas risadas e pelo esforço constante do seu trabalho. A senhora é uma grande profissional, e vou sentir muita saudade.',
           'Mesmo com a notícia triste da sua demissão, peço de coração que a senhora não se desanime e siga em frente. Desejo à senhora um ótimo final de ano, com muita paz, força e novos caminhos.'
         ],
-        foto: 'fotos/jaine_2.jpg',
+        foto: 'fotos/jaine_2.jpeg',
         fotoAlt: 'Fotografia em homenagem a Jaíne'
       }
     ]
@@ -712,7 +712,7 @@ const CARTAS = [
           'Mesmo diante dessa notícia tão triste da sua saída da escola, torço de coração para que a senhora não se desanime. Onde quer que vá e para qualquer instituição que a acolha, desejo que a senhora seja muito bem tratada e muito bem remunerada, à altura do valor que tem.',
           'Vou sentir muitas saudades. Desejo à senhora um ótimo final de ano, repleto de paz, força e novos caminhos.'
         ],
-        foto: 'fotos/bianca_2.jpg',
+        foto: 'fotos/bianca_2.jpeg',
         fotoAlt: 'Fotografia em homenagem a Bianca Salveti'
       }
     ]
@@ -744,7 +744,7 @@ const CARTAS = [
         texto: [
           'Manu, mesmo não tendo proximidade, quero agradecer por todo seu trabalho e sua forma de conversar comigo e com todos.'
         ],
-        foto: 'fotos/manu_2.jpg',
+        foto: 'fotos/manu_2.jpeg',
         fotoAlt: 'Fotografia em homenagem a Manu'
       }
     ]
